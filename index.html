@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refinery Hazard Identification</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen active glass-panel">
+      <h1 class="glow-text">HSE Hazard Hunter</h1>
+      <p>Identify critical safety, process, and PTW violations in realistic refinery operations.</p>
+      <button id="start-btn" class="btn primary-btn">START TRAINING</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <header class="game-header glass-panel">
+        <div class="stat">
+          <span class="label">Scenario</span>
+          <span class="value" id="ui-scenario">1 / 3</span>
+        </div>
+        <div class="stat">
+          <span class="label">Hazards Found</span>
+          <span class="value" id="ui-hazards">0 / 5</span>
+        </div>
+        <div class="stat">
+          <span class="label">Score</span>
+          <span class="value" id="ui-score">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Time</span>
+          <span class="value" id="ui-time">00:00</span>
+        </div>
+      </header>
+
+      <main class="game-view">
+        <h2 id="scenario-title" class="scenario-title">Scenario Title</h2>
+        <div class="image-container" id="image-container">
+          <img src="" alt="Scenario" id="scenario-img">
+          <!-- Clickable hazard areas will be injected here -->
+          <svg id="interaction-layer"></svg>
+        </div>
+      </main>
+
+      <footer class="game-footer glass-panel">
+        <p id="feedback-msg">Scan the area. Click on potential hazards.</p>
+        <button id="reveal-hazards-btn" class="btn secondary-btn" style="margin-top: 15px; font-size: 0.9rem; padding: 0.5rem 1.5rem;">Failed to identify remaining hazard (Reveal & Skip)</button>
+      </footer>
+    </div>
+
+    <!-- Completion Screen -->
+    <div id="end-screen" class="screen glass-panel">
+      <h1 class="glow-text">Training Completed</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="label">Final Score</span>
+          <span class="value" id="end-score">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Accuracy</span>
+          <span class="value" id="end-accuracy">100%</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Total Time</span>
+          <span class="value" id="end-time">00:00</span>
+        </div>
+      </div>
+      <p>Key Insight: Ensure PTW compliance is verified before initiating hot work.</p>
+      <button id="restart-btn" class="btn secondary-btn">RESTART TRAINING</button>
+    </div>
+
+    <!-- Hazard Info Modal (ICAM Feedback) -->
+    <div id="hazard-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h3 id="modal-title" class="hazard-title">Hazard Identified</h3>
+          <span class="badge" id="modal-category">PTW Violation</span>
+        </div>
+        <div class="modal-body">
+          <p class="description" id="modal-desc">Description of the hazard.</p>
+          
+          <div class="icam-box">
+            <h4>ICAM Learning</h4>
+            <ul>
+              <li><strong>Immediate Cause:</strong> <span id="icam-immediate">...</span></li>
+              <li><strong>Underlying Cause:</strong> <span id="icam-underlying">...</span></li>
+              <li><strong>Root Cause/Defenses:</strong> <span id="icam-root">...</span></li>
+            </ul>
+          </div>
+          
+          <div class="control-box">
+            <h4>Control Measure</h4>
+            <p id="modal-control">Control description</p>
+          </div>
+        </div>
+        <button id="close-modal-btn" class="btn primary-btn btn-full">ACKNOWLEDGE</button>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
